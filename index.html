@@ -1,79 +1,147 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Dinesh Kumar Resume</title>
-    <style>
-        body { font-family: Arial, sans-serif; margin: 40px; line-height: 1.6; background-color: #f4f4f9; color: #333; }
-        h1, h2, h3 { color: #004080; }
-        .section { margin-bottom: 1.5em; }
-        .contact-info p { margin: 0.1em 0; }
-        ul { margin-top: 0; }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dinesh Kumar</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: single column, hero beside a live monitoring console, then ruled sections */
+:root{--bg:#f4f7fb;--panel:#fff;--fg:#101a2e;--muted:#55627a;--line:#d8e0ee;--accent:#1f4fd1;--on:#fff;--flag:#b3261e;--ok:#17734a}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c1220;--panel:#141c2e;--fg:#e8edf8;--muted:#9ba8c2;--line:#27324a;--accent:#7ea2ff;--on:#0c1220;--flag:#ff8a80;--ok:#6fd6a4;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0c1220;--panel:#141c2e;--fg:#e8edf8;--muted:#9ba8c2;--line:#27324a;--accent:#7ea2ff;--on:#0c1220;--flag:#ff8a80;--ok:#6fd6a4;color-scheme:dark}
+html{scroll-behavior:smooth}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 Inter,system-ui,sans-serif}
+.wrap{max-width:960px;margin:auto;padding-block:20px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:'Space Grotesk',system-ui,sans-serif;line-height:1.15;margin:0;text-wrap:balance}
+h1{font-size:clamp(2.6rem,8vw,4.2rem);color:var(--accent)}
+h2{font-size:1.5rem;margin-bottom:16px}
+h3{font-size:1.1rem}
+a{color:var(--accent)}
+nav{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+nav a{text-decoration:none;font-weight:600;font-size:.9rem}
+button{font:600 .85rem Inter,system-ui,sans-serif;border:1px solid var(--line);background:var(--panel);color:var(--fg);border-radius:6px;padding:7px 14px;cursor:pointer}
+button[aria-pressed="true"],.primary{background:var(--accent);color:var(--on);border-color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+#theme{margin-left:auto}
+section{padding-block:36px;border-top:1px solid var(--line)}
+.hero{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:28px;padding-block:48px;align-items:center}
+.hero>*{min-width:0}
+.role{font:600 1rem 'JetBrains Mono',monospace;min-height:1.7em;margin:8px 0}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px}
+.mono{font:400 .76rem/1.5 'JetBrains Mono',monospace;font-variant-numeric:tabular-nums}
+#feed{list-style:none;margin:12px 0;padding:0;height:216px;overflow:hidden}
+#feed li{display:grid;grid-template-columns:1fr auto auto;gap:10px;height:36px;align-items:center;border-bottom:1px solid var(--line)}
+.flag{color:var(--flag);font-weight:600}.ok{color:var(--ok)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px;padding-bottom:36px}
+.stats b{display:block;font:700 2.2rem 'Space Grotesk',sans-serif;color:var(--accent)}
+.stats span,.muted{color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.chips span{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:6px 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}
+details{border-bottom:1px solid var(--line);padding-block:12px}
+summary{cursor:pointer;font-weight:600}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
 </head>
 <body>
+<div class="wrap">
+<nav aria-label="Sections"><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#education">Education</a><a href="#contact">Contact</a><button id="theme">Switch theme</button></nav>
+
+<header class="hero">
+  <div>
     <h1>Dinesh Kumar</h1>
-    <div class="contact-info">
-        <p>Phone: 8681822998</p>
-        <p>Email: dineshkumar.dgsom@gmail</p>
-        <p>Location: Chennai</p>
-    </div>
+    <p class="role" id="role">Fraud prevention</p>
+    <p>Deputy Manager at HDFC Bank with over 4 years in process automation, fraud prevention and data analysis. I work with Python, MySQL, Tableau and Power BI.</p>
+    <div class="row"><a href="#contact"><button class="primary" tabindex="-1">Get in touch</button></a><span class="muted">Chennai, India</span></div>
+  </div>
+  <div class="panel">
+    <div class="row"><h3 style="margin-right:auto">Transaction monitor</h3><button id="pause" aria-pressed="false">Pause</button></div>
+    <ul id="feed" class="mono"></ul>
+    <div class="mono"><span id="seen">0</span> reviewed, <span id="flags" class="flag">0</span> flagged</div>
+    <div class="mono muted">Demo with synthetic data. Not real transactions.</div>
+  </div>
+</header>
 
-    <div class="section">
-        <h2>Professional Summary</h2>
-        <p>Dedicated and results-driven professional with over 3 years of experience in process automation, fraud prevention, and data analysis. Proficient in scripting and data management using Python, MySQL, and advanced visualization tools like Tableau and Power BI. Skilled in collaborating with cross-functional teams to refine automation processes and ensure system integrity.</p>
-    </div>
+<div class="stats">
+  <div><b data-n="4" data-s="+">4+</b><span>years of experience</span></div>
+  <div><b data-n="80" data-s="%">80%</b><span>less manual work in log analysis</span></div>
+  <div><b data-n="2">2</b><span>analysts led</span></div>
+  <div><b>2024</b><span>Silver Star Award, HDFC Bank</span></div>
+</div>
 
-    <div class="section">
-        <h2>Skills</h2>
-        <ul>
-            <li>Python, Jupyter Notebook, MySQL</li>
-            <li>VMware, AWS, Spyder, Terraform</li>
-            <li>Tableau, Power BI, Virtual Box</li>
-            <li>Languages: English, Tamil</li>
-        </ul>
-    </div>
+<section id="experience">
+  <h2>Experience</h2>
+  <h3>Deputy Manager, HDFC Bank</h3>
+  <p class="muted">February 2022 to present</p>
+  <details open><summary>Fraud monitoring</summary><p>Monitor and analyse transaction data daily to identify potential fraud trends and patterns.</p></details>
+  <details><summary>Python automation</summary><p>Automated daily log analysis and archiving, reducing manual workload by 80%. Built solutions for datasets too large for Excel.</p></details>
+  <details><summary>Dashboards</summary><p>Built Tableau and Power BI visualisations that give teams actionable insights.</p></details>
+  <details><summary>Team leadership</summary><p>Lead 2 analysts, covering workload, quality review and performance improvement. Run regular knowledge-sharing sessions.</p></details>
+  <h3 style="margin-top:28px">Data Analyst Intern, Newgen Knowledge Works</h3>
+  <p class="muted">December 2019 to January 2020</p>
+  <p>Led collection of medical college data on an AWS EC2 instance, running unattended for a week to support open-access research and partnerships for the Research Pad application.</p>
+</section>
 
-    <div class="section">
-        <h2>Certifications</h2>
-        <ul>
-            <li>ISDC (Business Analytics), Institute of Analytics (IoA) - 2021</li>
-            <li>Skillogic (Cyber Security), Certified Cyber Security Professional (CCSP) - 2025</li>
-        </ul>
-    </div>
+<section id="skills">
+  <h2>Skills</h2>
+  <div class="row" id="filters" role="group" aria-label="Filter skills">
+    <button data-f="all" aria-pressed="true">All</button><button data-f="data" aria-pressed="false">Data</button><button data-f="infra" aria-pressed="false">Infrastructure</button><button data-f="people" aria-pressed="false">Leadership</button>
+  </div>
+  <div class="chips">
+    <span data-c="data">Python</span><span data-c="data">MySQL</span><span data-c="data">Power BI</span><span data-c="data">Tableau</span><span data-c="data">Jupyter Notebook</span><span data-c="data">Spyder</span><span data-c="infra">AWS</span><span data-c="infra">VMware</span><span data-c="infra">VirtualBox</span><span data-c="people">Team management</span>
+  </div>
+</section>
 
-    <div class="section">
-        <h2>Work Experience</h2>
-        <h3>Deputy Manager, HDFC BANK (Feb 2022 - Present)</h3>
-        <ul>
-            <li>Automated daily log analysis and archiving using Python scripts, reducing manual workload by 80%.</li>
-            <li>Developed Python-based automation solutions handling large datasets using libraries like selenium, pandas, numpy, etc.</li>
-            <li>Created data visualizations and dashboards using Tableau and Power BI to provide actionable insights.</li>
-            <li>Monitored and analyzed transaction data for potential fraudulent patterns.</li>
-            <li>Utilized tools like Anaconda, MySQL, VMware, AWS, Terraform, Tableau, Power BI, and Virtual Box to optimize workflows.</li>
-        </ul>
+<section id="education">
+  <h2>Education and certifications</h2>
+  <div class="grid">
+    <div class="panel"><h3>MBA</h3><p class="muted">Dwaraka Doss Goverdhan Doss Vaishnav College, 2019 to 2021</p></div>
+    <div class="panel"><h3>BE, Electronics and Communication</h3><p class="muted">R.M.K College of Engineering and Technology, 2015 to 2019</p></div>
+    <div class="panel"><h3>Certified Cyber Security Professional</h3><p class="muted">Skillogic, 2025</p></div>
+    <div class="panel"><h3>ISDC Business Analytics</h3><p class="muted">Institute of Analytics, 2021</p></div>
+  </div>
+</section>
 
-        <h3>Data Analyst Intern, Newgen Knowledge Works (Dec 2019 - Jan 2020)</h3>
-        <ul>
-            <li>Led a project collecting medical college data using AWS EC2 instance, enabling continuous data gathering for open research.</li>
-            <li>Facilitated partnerships with medical institutions for research publishing.</li>
-        </ul>
-    </div>
-
-    <div class="section">
-        <h2>Education</h2>
-        <ul>
-            <li>MBA, Dwaraka Doss Goverdhan Doss Vaishnav College (2019 - 2021)</li>
-            <li>Bachelor of Engineering in Electronics & Communication, R.M.K College of Engineering and Technology (2015 - 2019)</li>
-        </ul>
-    </div>
-
-    <div class="section">
-        <h2>Achievements</h2>
-        <ul>
-            <li>Silver Star Award (HDFC Bank) for Process Automation, 2024</li>
-        </ul>
-    </div>
+<section id="contact">
+  <h2>Contact</h2>
+  <p>Open to conversations about fraud prevention, transaction monitoring and automation.</p>
+  <div class="row"><a id="mail" href="mailto:dineshkumar.dgsom@gmail.com">dineshkumar.dgsom@gmail.com</a><button id="copy">Copy email</button></div>
+  <p class="muted">Languages: English and Tamil</p>
+</section>
+</div>
+<script>
+const $=s=>document.querySelector(s), still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const root=document.documentElement;
+$('#theme').onclick=()=>{const d=root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;root.dataset.theme=d?'light':'dark'};
+let paused=still,seen=0,flags=0;
+const kinds=[['UPI transfer'],['Card purchase'],['Net banking'],['ATM withdrawal']], why=['New device','Rapid repeats','Unusual hour','High amount'];
+const pick=a=>a[Math.random()*a.length|0];
+function txn(){
+  const bad=Math.random()<.2, li=document.createElement('li');
+  const amt=Math.round(bad?20000+Math.random()*70000:100+Math.random()*8000);
+  li.innerHTML=`<span>${pick(kinds)[0]}</span><span>₹${amt.toLocaleString('en-IN')}</span><span class="${bad?'flag':'ok'}">${bad?pick(why):'Cleared'}</span>`;
+  $('#feed').prepend(li); if($('#feed').children.length>6)$('#feed').lastChild.remove();
+  $('#seen').textContent=++seen; if(bad)$('#flags').textContent=++flags;
+}
+for(let i=0;i<6;i++)txn();
+setInterval(()=>{if(!paused)txn()},1600);
+const p=$('#pause'), sync=()=>{p.textContent=paused?'Resume':'Pause';p.setAttribute('aria-pressed',paused)};
+p.onclick=()=>{paused=!paused;sync()}; sync();
+if(!still){
+  const roles=['Fraud prevention','Transaction monitoring','Python automation','Data visualisation'];let r=0;
+  setInterval(()=>{$('#role').textContent=roles[++r%roles.length]},2500);
+  document.querySelectorAll('[data-n]').forEach(e=>{const n=+e.dataset.n,t0=performance.now();
+    (function step(t){const k=Math.min(1,Math.max(0,(t-t0)/900));e.textContent=Math.round(n*k)+(e.dataset.s||'');if(k<1)requestAnimationFrame(step)})(t0)});
+}
+$('#filters').onclick=e=>{const f=e.target.dataset.f;if(!f)return;
+  document.querySelectorAll('#filters button').forEach(b=>b.setAttribute('aria-pressed',b===e.target));
+  document.querySelectorAll('[data-c]').forEach(s=>s.hidden=f!=='all'&&s.dataset.c!==f)};
+$('#copy').onclick=()=>{const ok=()=>$('#copy').textContent='Copied';
+  const fail=()=>{getSelection().selectAllChildren($('#mail'));$('#copy').textContent='Selected, press copy'};
+  navigator.clipboard?navigator.clipboard.writeText($('#mail').textContent).then(ok,fail):fail()};
+</script>
 </body>
 </html>
